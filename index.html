@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Happy Birthday Ngọc 🎂</title>
+    <!-- Tailwind CSS CDN for utility classes (used minimally for text sizing/margins not covered by user's base CSS) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Inter (kept for consistency with previous responses, can be removed if not desired) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables from user's provided code */
+        :root{
+            --pink:#FAD1E6;
+            --pink-200:#F7C3DA;
+            --pink-300:#F2A9CB;
+            --magenta:#E45C9A;
+            --text:#512B45;
+            --white:#fff;
+            --shadow:0 10px 30px rgba(229,92,154,.25);
+        }
+        *{box-sizing:border-box}
+        html,body{height:100%;}
+        body{
+            margin:0;
+            /* Prioritizing user's provided font stack */
+            font-family: ui-rounded, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji", 'Inter', sans-serif;
+            color:var(--text);
+            /* User's provided background */
+            background: radial-gradient(1200px 600px at 20% -10%, #fff8fc, transparent),
+                        radial-gradient(1100px 700px at 100% 0%, #ffe9f5, transparent),
+                        linear-gradient(180deg, var(--pink) 0%, #fff 60%);
+            overflow-x:hidden;
+        }
+        .container{width:min(1000px, 92%); margin:0 auto;}
+
+        header{
+            position:relative; z-index:2;
+            padding: 96px 0 48px;
+            text-align:center;
+        }
+        /* Significantly increased font size for h1 to be near full screen width, and kept blinking animation */
+        h1{
+            font-size: clamp(5rem, 25vw, 250px); /* Cực kỳ lớn, responsive và có giới hạn max để không bị quá lố */
+            line-height:1.05;
+            margin:16px 0 8px;
+            animation: blink 1.5s infinite alternate; /* Added blinking animation */
+            text-shadow: 0 0 10px rgba(255, 105, 180, 0.5); /* Thêm đổ bóng để chữ nổi bật hơn */
+            white-space: nowrap; /* Ngăn chữ xuống dòng không mong muốn */
+            overflow: hidden; /* Ẩn phần chữ bị tràn nếu có */
+            text-overflow: ellipsis; /* Thêm dấu ba chấm nếu chữ quá dài và bị ẩn */
+        }
+
+        /* Keyframes for blinking effect */
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; } /* Slightly fade out */
+            100% { opacity: 1; }
+        }
+
+        section{position:relative; z-index:2; padding:64px 0}
+        .card{background:#fff; border-radius:24px; box-shadow:var(--shadow); padding:28px}
+        .center{text-align:center}
+
+        .cake-area{display:grid; place-items:center; padding:24px}
+        .cake{position:relative; width:min(360px, 80vw); height:260px}
+        .cake .plate{position:absolute; bottom:0; left:50%; transform:translateX(-50%);
+            width:90%; height:18px; background:#fff; border-radius:12px; box-shadow: inset 0 -2px 0 rgba(0,0,0,.05), 0 8px 25px rgba(0,0,0,.08)}
+        .cake .layer{position:absolute; left:50%; transform:translateX(-50%); width:80%; background:var(--pink-200);
+            border-radius:22px 22px 12px 12px; box-shadow: inset 0 -6px 0 #fce3ef}
+        .cake .layer.tier1{bottom:22px; height:90px}
+        .cake .layer.tier2{bottom:110px; width:62%; height:70px}
+        .cake .layer::after{content:""; position:absolute; left:0; right:0; bottom:-10px; height:22px; background:repeating-linear-gradient( 90deg, #fff 0 18px, var(--pink) 18px 36px ); border-radius:0 0 12px 12px;}
+
+        .candles{position:absolute; bottom:190px; left:50%; transform:translateX(-50%); display:flex; gap:16px}
+        .candle{position:relative; width:12px; height:50px; background:#fff; border-radius:4px; box-shadow: inset 0 -10px 0 #ffd1ec; cursor: pointer;} /* Added cursor pointer */
+        .candle::before{content:""; position:absolute; top:-6px; left:50%; transform:translateX(-50%); width:2px; height:10px; background:#333; border-radius:2px}
+        .flame{position:absolute; top:-18px; left:50%; transform:translateX(-50%); width:14px; height:18px; background: radial-gradient(circle at 50% 60%, #ffd166 0 45%, #ff7ab5 60%, transparent 70%);
+            border-radius:10px; animation:flicker .15s infinite alternate; filter: drop_shadow(0 0 6px #ffc27a)}
+        @keyframes flicker{ from{ transform:translateX(-50%) scaleY(1);} to{ transform:translateX(-50%) scaleY(1.1) translateX(1px);} }
+
+        .btn{
+            display:inline-block; margin-top:16px; background:var(--magenta); color:#fff; border:none; padding:12px 18px; border-radius:12px; font-weight:700; cursor:pointer; box-shadow:var(--shadow); transition:transform .08s ease;
+            /* Styling for the new button */
+            margin-top: 2rem;
+            font-size: 1.25rem;
+            padding: 1rem 2rem;
+            border-radius: 9999px; /* Pill shape */
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            background-image: linear-gradient(135deg, var(--magenta) 0%, var(--pink-300) 100%);
+            box-shadow: 0 10px 20px rgba(228, 92, 154, 0.4);
+        }
+        .btn:active{transform:translateY(1px)}
+
+        .cake.blown .flame{opacity:0; transition:opacity .5s ease} /* This will hide flames when cake is blown */
+        .candle.blown-out .flame { opacity: 0; transition: opacity 0.3s ease; } /* Individual candle blow out */
+
+
+        .modal{position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:rgba(250, 209, 230, .25); backdrop-filter: blur(4px); z-index:50}
+        .modal.show{display:flex}
+        .paper{background:#fff; width:min(560px, 92vw); border-radius:20px; box-shadow:var(--shadow); padding:24px 22px; position: relative;} /* Added position relative */
+        .paper h3{margin:0 0 8px; font-size:24px}
+        .paper p{margin:0; line-height:1.6}
+        .modal .close{
+            position: absolute; /* Position close button absolutely */
+            top: 10px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: var(--magenta);
+            cursor: pointer;
+            box-shadow: none; /* Remove shadow from close button */
+        }
+        .modal .close:hover { transform: scale(1.1); } /* Add hover effect for close button */
+
+
+        #fw{position:fixed; inset:0; z-index:1; pointer-events:none} /* User's fireworks canvas */
+
+        /* Added for fireworks */
+        #fw {
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1; /* Ensure fireworks are in the background */
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Fireworks Canvas -->
+    <canvas id="fw"></canvas>
+
+    <header>
+        <div class="container">
+            <!-- Increased font size for H1 to be near full screen width, and kept blinking animation -->
+            <h1>Happy Birthday Ngọc 🎂</h1>
+            <!-- Replaced text as requested -->
+            <p class="text-lg md:text-xl font-medium text-gray-700 max-w-3xl leading-relaxed mx-auto">
+                Mừng ngày tuyệt vời cho người tuyệt vời
+            </p>
+        </div>
+    </header>
+
+    <section>
+        <div class="container center">
+            <div class="card">
+                <h2 class="text-4xl md:text-5xl font-bold text-magenta mb-4">Hãy thổi nến nào!</h2>
+                <p class="text-lg text-gray-600 mb-8">Click vào từng ngọn nến để thổi tắt nhé!</p>
+                <div class="cake-area">
+                    <div class="cake" id="birthday-cake">
+                        <div class="plate"></div>
+                        <div class="layer tier1"></div>
+                        <div class="layer tier2"></div>
+                        <div class="candles">
+                            <div class="candle" data-candle-id="1"><div class="flame"></div></div>
+                            <div class="candle" data-candle-id="2"><div class="flame"></div></div>
+                            <div class="candle" data-candle-id="3"><div class="flame"></div></div>
+                            <div class="candle" data-candle-id="4"><div class="flame"></div></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- New button for blowing out candles sequentially -->
+                <button id="blow-candles-button" class="btn">Thổi nến!</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Birthday Card Modal -->
+    <div id="birthday-card-modal" class="modal">
+        <div class="paper">
+            <button class="close" id="close-card-button">&times;</button>
+            <h3 class="text-magenta text-3xl font-bold mb-4">Gửi cô giáo làng!</h3>
+            <p class="text-lg leading-relaxed mb-6">
+                Chúc mừng sinh nhật cô giáo làng! Chúc em tuổi 22 rực rỡ với hạnh phúc đong đầy và có một ngày thật trọn vẹn bên gia đình và những người yêu thương.
+                Mong rằng tuổi mới sẽ mang đến nhiều niềm vui, thành công và những kỷ niệm đáng nhớ. Luôn giữ nụ cười thật tươi nhé!
+            </p>
+            <!-- Removed the requested line -->
+        </div>
+    </div>
+
+    <script>
+        // --- Fireworks Animation ---
+        const canvas = document.getElementById('fw');
+        const ctx = canvas.getContext('2d');
+        let fireworks = [];
+        let particles = [];
+        let timer = 0;
+        const timerInterval = 40; // Reduced interval for more frequent launches
+        // Removed maxFireworks to allow continuous firing
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // Utility function for random numbers
+        function random(min, max) {
+            return Math.random() * (max - min) + min;
+        }
+
+        // Particle class for firework explosions
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.radius = random(1.5, 3.5); // Slightly larger particles
+                this.velocity = {
+                    x: random(-3, 3), // More dynamic spread
+                    y: random(-3, 3)
+                };
+                this.alpha = 1;
+                this.friction = 0.98; // Slightly less friction for longer trails
+                this.gravity = 0.08; // Slightly more gravity
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2, false);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+                ctx.restore();
+            }
+
+            update() {
+                this.velocity.x *= this.friction;
+                this.velocity.y *= this.friction;
+                this.velocity.y += this.gravity;
+                this.x += this.velocity.x;
+                this.y += this.velocity.y;
+                this.alpha -= 0.015; // Fade out a bit faster
+            }
+        }
+
+        // Firework class
+        class Firework {
+            constructor(startX, startY, targetX, targetY) {
+                this.x = startX;
+                this.y = startY;
+                this.startX = startX;
+                this.startY = startY;
+                this.targetX = targetX;
+                this.targetY = targetY;
+                this.distanceToTarget = Math.hypot(targetX - startX, targetY - startY);
+                this.distanceTraveled = 0;
+                this.coordinates = [];
+                this.coordinateCount = 4; // Longer trails
+                while (this.coordinateCount--) {
+                    this.coordinates.push([this.x, this.y]);
+                }
+                this.angle = Math.atan2(targetY - startY, targetX - startX);
+                this.speed = random(2.5, 4); // Varying speed
+                this.acceleration = 1.03; // Slightly faster acceleration
+                this.brightness = random(50, 80); // Brighter fireworks
+                this.hue = random(0, 360); // Full spectrum of colors
+                this.color = `hsl(${this.hue}, 100%, ${this.brightness}%)`;
+                this.shrapnelColor = `hsl(${this.hue}, 100%, 50%)`;
+                this.exploded = false;
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.moveTo(this.coordinates[this.coordinates.length - 1][0], this.coordinates[this.coordinates.length - 1][1]);
+                ctx.lineTo(this.x, this.y);
+                ctx.strokeStyle = this.color;
+                ctx.lineWidth = random(2, 3); // Varying line width
+                ctx.stroke();
+            }
+
+            update() {
+                if (this.exploded) return;
+
+                this.coordinates.pop();
+                this.coordinates.unshift([this.x, this.y]);
+
+                this.speed *= this.acceleration;
+                let vx = Math.cos(this.angle) * this.speed;
+                let vy = Math.sin(this.angle) * this.speed;
+                this.distanceTraveled = Math.hypot(this.x + vx - this.startX, this.y + vy - this.startY);
+
+                if (this.distanceTraveled >= this.distanceToTarget) {
+                    this.exploded = true;
+                    this.explode();
+                } else {
+                    this.x += vx;
+                    this.y += vy;
+                }
+            }
+
+            explode() {
+                const particleCount = random(80, 150); // More particles per explosion
+                for (let i = 0; i < particleCount; i++) {
+                    particles.push(new Particle(this.x, this.y, this.shrapnelColor));
+                }
+            }
+        }
+
+        function animateFireworks() {
+            requestAnimationFrame(animateFireworks);
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.1)'; // Fades out trails with a white overlay (to match background)
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.globalCompositeOperation = 'lighter';
+
+            // Always launch a new firework without a max limit
+            if (timer % timerInterval === 0) {
+                const startX = random(canvas.width * 0.2, canvas.width * 0.8); // More varied launch points
+                const startY = canvas.height;
+                const targetX = random(canvas.width * 0.1, canvas.width * 0.9);
+                const targetY = random(canvas.height * 0.1, canvas.height * 0.6); // Explode higher up with more variation
+                fireworks.push(new Firework(startX, startY, targetX, targetY));
+            }
+            timer++;
+
+            fireworks = fireworks.filter(firework => {
+                firework.update();
+                firework.draw();
+                // Keep firework if not exploded or still has trail coordinates
+                return !firework.exploded || firework.coordinates.length > 0;
+            });
+
+            particles = particles.filter(particle => {
+                particle.update();
+                particle.draw();
+                return particle.alpha > 0;
+            });
+        }
+
+        // Start fireworks animation on window load
+        window.onload = function() {
+            animateFireworks();
+        };
+
+
+        // --- Birthday Cake and Card Logic (Adapted for new structure) ---
+        const birthdayCake = document.getElementById('birthday-cake');
+        const candles = document.querySelectorAll('.candle');
+        const birthdayCardModal = document.getElementById('birthday-card-modal');
+        const closeCardButton = document.getElementById('close-card-button');
+        const blowCandlesButton = document.getElementById('blow-candles-button'); // Get the new button
+
+        let blownOutCandles = 0;
+        const totalCandles = candles.length;
+        let blowingInProgress = false; // Flag to prevent multiple blow out sequences
+
+        // Existing click listener for individual candles (still works)
+        candles.forEach(candle => {
+            candle.addEventListener('click', () => {
+                if (!candle.classList.contains('blown-out') && !blowingInProgress) {
+                    candle.classList.add('blown-out');
+                    blownOutCandles++;
+                    checkAllCandlesBlown();
+                }
+            });
+        });
+
+        // New click listener for the "Thổi nến!" button
+        blowCandlesButton.addEventListener('click', () => {
+            if (blowingInProgress || blownOutCandles === totalCandles) {
+                return; // Prevent multiple sequences or if already blown
+            }
+
+            blowingInProgress = true;
+            let currentCandleIndex = 0;
+
+            function blowNextCandle() {
+                if (currentCandleIndex < totalCandles) {
+                    const candle = candles[currentCandleIndex];
+                    if (!candle.classList.contains('blown-out')) {
+                        candle.classList.add('blown-out');
+                        blownOutCandles++;
+                    }
+                    currentCandleIndex++;
+                    // Blow out next candle after a short delay
+                    setTimeout(blowNextCandle, 300); // Adjust delay as needed
+                } else {
+                    blowingInProgress = false; // Sequence finished
+                    checkAllCandlesBlown();
+                }
+            }
+
+            blowNextCandle(); // Start the sequence
+        });
+
+
+        closeCardButton.addEventListener('click', () => {
+            birthdayCardModal.classList.remove('show');
+        });
+
+        // Allow closing card by clicking outside
+        birthdayCardModal.addEventListener('click', (event) => {
+            if (event.target === birthdayCardModal) {
+                birthdayCardModal.classList.remove('show');
+            }
+        });
+
+        // Function to check if all candles are blown and show the card
+        function checkAllCandlesBlown() {
+            if (blownOutCandles === totalCandles) {
+                birthdayCake.classList.add('blown'); // Add 'blown' class to cake
+                setTimeout(() => {
+                    birthdayCardModal.classList.add('show');
+                }, 500); // Small delay before showing card
+            }
+        }
+    </script>
+</body>
+</html>
